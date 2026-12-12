@@ -120,7 +120,7 @@ codex = "latest"
 "~/.agents/skills/frontend-design/LICENSE.txt" = { source = "dotfiles/.agents/skills/frontend-design/LICENSE.txt", mode = "symlink" }
 "~/.agents/skills/leaving-pr-comments/SKILL.md" = { source = "dotfiles/.agents/skills/leaving-pr-comments/SKILL.md", mode = "copy" }
 "~/.agents/skills/modernize/SKILL.md" = { source = "dotfiles/.agents/skills/modernize/SKILL.md", mode = "copy" }
-"~/.agents/skills/sol-loop/SKILL.md" = { source = "dotfiles/.agents/skills/sol-loop/SKILL.md", mode = "copy" }
+"~/.agents/skills/review-loop/SKILL.md" = { source = "dotfiles/.agents/skills/review-loop/SKILL.md", mode = "copy" }
 "~/.agents/skills/sembr/SKILL.md" = { source = "dotfiles/.agents/skills/sembr/SKILL.md", mode = "copy" }
 "~/.agents/skills/takeover/SKILL.md" = { source = "dotfiles/.agents/skills/takeover/SKILL.md", mode = "copy" }
 

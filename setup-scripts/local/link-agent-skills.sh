@@ -9,6 +9,17 @@ set -euo pipefail
 shared="${HOME}/.agents/skills"
 claude="${HOME}/.claude/skills"
 
+# The old skill was a copy. Retire only the exact version we shipped.
+old="$shared/sol-loop"
+if [[ -f "$shared/review-loop/SKILL.md" && -f "$old/SKILL.md" && ! -L "$old" && ! -L "$old/SKILL.md" ]]; then
+    if [[ "$(git hash-object --no-filters "$old/SKILL.md")" == 6b6892db436c5dfc3443f06569aaca89d7d1f902 ]]; then
+        rm -- "$old/SKILL.md"
+        rmdir "$old" 2>/dev/null || true
+    else
+        echo "Kept modified $old/SKILL.md" >&2
+    fi
+fi
+
 # Drop links whose shared skill was removed (for example `rex skill remove`).
 for link in "$claude"/*; do
     [[ -L "$link" && ! -e "$link" ]] || continue
