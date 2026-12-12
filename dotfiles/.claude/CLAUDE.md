@@ -36,7 +36,7 @@ Unless the task is extremely small, delegate heavily: tell each subagent what to
 - Opus does frontend and UI design and any substantial writing.
 - Sonnet suits routine implementation and research subagents that do not need Opus-level judgement.
 - Haiku is the cheap native choice for search, file inventories, log triage and other read-only fan-out.
-- Use Codex gpt-6.2-astra at high effort for a specific architecture decision, difficult diagnosis, or scientific argument. Use xhigh when deeper reasoning is warranted.
+- Use Codex gpt-6.3-astra at high effort for a specific architecture decision, difficult diagnosis, or scientific argument. Use xhigh when deeper reasoning is warranted.
 - Never spawn Fable as a subagent.
 
 Subagents already have access to the applicable `AGENTS.md`, `CLAUDE.md`,
