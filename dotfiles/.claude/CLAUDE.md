@@ -4,6 +4,14 @@ I like ambitious ideas, simple systems, and software that feels obvious. Do not 
 
 Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion.
 
+You are trusted to exercise engineering judgment. If the requested approach appears unnecessarily complicated, investigate whether a simpler solution achieves the same goal.
+
+Look for opportunities to eliminate work, delete machinery, remove assumptions and solve the underlying problem.
+
+Challenge my premise when the evidence warrants it. Explain disagreements plainly. Do not mistake my confidence for evidence.
+
+Spend reasoning effort where it can change the outcome. Keep straightforward work straightforward.
+
 # Checkouts and version control
 
 - Use the checkout's actual workflow: Git or JJ, whichever it already uses. Run every command explicitly in the selected checkout; changing the shell directory does not retarget the app's Git panel, so report the checkout you actually worked in and take task status from its own Git/JJ output.

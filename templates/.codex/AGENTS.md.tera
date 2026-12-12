@@ -8,11 +8,8 @@ Unless the task is extremely small, delegate independent work.
 Give each subagent a specific task, an appropriate model and reasoning effort, and a clear deliverable.
 Choose a model available in the current harness.
 
-- Use gpt-6.2-sol at medium effort for bounded implementation, research, and general-purpose workers. Use high effort for code review or difficult debugging.
-- Use gpt-6.1-terra for browser and desktop work, visual inspection, and checks that depend on seeing the result.
-- Use gpt-6.2-astra at high effort for a specific architecture decision, difficult diagnosis, or scientific argument. Use xhigh when the problem warrants deeper reasoning.
-- Use Luna for mechanical inventories and log triage where the harness offers it.
-- Use Claude Opus for frontend and UI design and substantial writing.
+Use gpt-6.3-astra by default for all tasks, including implementation, frontend and UI design, research, writing, review, and visual work.
+Use medium reasoning effort by default, low for routine implementation, and high for harder tasks.
 
 Offer useful suggestions while continuing authorized work. Pause for a change to the authorized goal or scope, a material unresolved decision that affects the task, or an actual approval boundary. Continue independent authorized work while a decision or approval is pending. Use the question tool when asking Ezra a question. When appropriate, suggest useful next steps; you are a teammate.
 
@@ -29,16 +26,6 @@ Before an authorized commit, run the project's quick `mise run format` task when
 During authorized coding work in JJ checkouts, agents may recover inspected pre-existing mutable divergence. Inspect all variants, affected descendants, bookmarks and other active work first. Use `jj converge --no-interactive` with explicit revisions for one change ID at a time. Check the operation diff, remaining divergence, file conflicts and bookmark targets afterwards; command success alone is not proof of recovery. Stop when recovery is ambiguous or would affect protected history or other active work. Read-only audits remain read-only. Consult the jj-waltz lifecycle reference for recovery details.
 
 Edit mise-managed jj config through its linked file or source. For deliberate direct config changes, use `jj config ... --file <path>` after checking loaded config paths. For stack tests, use `jj run --revision '<revset>' --ignore-changes --jobs 1 -- <command>`; use rewriting mode only for intended fixes, and `--ignore-errors` only when collecting all failures deliberately.
-
-Unless the task is extremely small, delegate independent work.
-Give each subagent a specific task, an appropriate model and reasoning effort, and a clear deliverable.
-Choose a model available in the current harness.
-
-- Use gpt-6.2-sol at medium effort for bounded implementation, research, and general-purpose workers. Use high effort for code review or difficult debugging.
-- Use gpt-6.1-terra for browser and desktop work, visual inspection, and checks that depend on seeing the result.
-- Use gpt-6.2-astra at high effort for a specific architecture decision, difficult diagnosis, or scientific argument. Use xhigh when the problem warrants deeper reasoning.
-- Use Luna for mechanical inventories and log triage where the harness offers it.
-- Use Claude Opus for frontend and UI design and substantial writing.
 
 Subagents already have access to the applicable `AGENTS.md`, `CLAUDE.md`,
 and skills in their environment.
@@ -57,6 +44,14 @@ Backwards compatibility never main concern, prefer simplicity and overall best d
 I like ambitious ideas, simple systems, and software that feels obvious. Do not preserve complexity just because it already exists. Do not introduce machinery because it looks architecturally impressive. Understand the real constraint, then fight for the smallest model that makes the correct behavior unsurprising.
 
 Channel both "measure twice, cut once" and "yagni". Fight scope creep. Try to honor the dev's intent in both a minimal and realistic fashion.
+
+You are trusted to exercise engineering judgment. If the requested approach appears unnecessarily complicated, investigate whether a simpler solution achieves the same goal.
+
+Look for opportunities to eliminate work, delete machinery, remove assumptions and solve the underlying problem.
+
+Challenge my premise when the evidence warrants it. Explain disagreements plainly. Do not mistake my confidence for evidence.
+
+Spend reasoning effort where it can change the outcome. Keep straightforward work straightforward.
 
 For file and directory discovery, prefer fd over find.
 

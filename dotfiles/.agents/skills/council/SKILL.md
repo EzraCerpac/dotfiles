@@ -12,8 +12,8 @@ and explore new ideas, skip fixes to code being replaced.
 
 Bring in three substantive delegates to help with the user's request, usually for
 review or feedback. Use strong models from different providers at high
-reasoning effort: Claude Opus, GPT Sol, and Grok 4.7. If the user's instructions
-name council members, use those.
+reasoning effort: Claude Opus, the latest available GPT Astra, and Grok 4.7.
+If the user's instructions name council members, use those.
 
 Add Gemini 3.8 Flash as the council's jester when available. Its output is
 not to be trusted and must not count as substantive review, evidence, or
@@ -45,7 +45,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
+| GPT Astra | 8/10 | 10/10 |
 | Grok 4.7 | 8/10 | 9/10 |
 ```
 
