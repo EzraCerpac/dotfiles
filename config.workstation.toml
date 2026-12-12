@@ -188,6 +188,7 @@ claude-code = "latest"
 "brew-cask:font-hack-nerd-font" = { os = "macos/arm64" }
 "brew-cask:font-symbols-only-nerd-font" = { os = "macos/arm64" }
 "brew-cask:hammerspoon" = { os = "macos/arm64" }
+"brew-cask:highball" = { os = "macos/arm64", env = "host-mac-primary" }
 "brew-cask:homerow" = { os = "macos/arm64" }
 "brew-cask:jabref" = { os = "macos/arm64" }
 "brew-cask:middleclick" = { os = "macos/arm64" }
