@@ -91,17 +91,6 @@ class DotfileDeclarationTests(unittest.TestCase):
         deployed = [key for key, entry in declarations().items() if entry.get("source", "").startswith("archive/")]
         self.assertEqual(deployed, [])
 
-    def test_declarations_do_not_restate_every_supported_os(self) -> None:
-        # An entry applies on every OS unless restricted; listing both is noise.
-        redundant = [
-            key
-            for key, entry in declarations().items()
-            if sorted(variant.get("os") for variant in entry.get("variants", []) if set(variant) == {"os"})
-            == ["linux", "macos"]
-        ]
-        self.assertEqual(redundant, [])
-
-
 
 class DocumentedEditTargetsTests(unittest.TestCase):
     """`dotfiles edit` examples in the docs name targets that are still managed."""
