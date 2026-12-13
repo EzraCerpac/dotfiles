@@ -1,1 +1,2 @@
 # Machine-local application settings. Saved through encrypted mise history.
+model_context_window = 500000
