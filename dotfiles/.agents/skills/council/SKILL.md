@@ -1,6 +1,6 @@
 ---
 name: council
-description: Trigger this if the user says 'council'.
+description: Trigger this if the user says 'council' or sets a score target such as 'council 9'.
 ---
 
 # Council
@@ -10,15 +10,8 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in three substantive delegates to help with the user's request, usually for
-review or feedback. Use strong models from different providers at high
-reasoning effort: Claude Opus, the latest available GPT Astra, and Grok 4.7.
+Use the latest available GPT Astra and Grok 4.7, both at high reasoning effort.
 If the user's instructions name council members, use those.
-
-Add Gemini 3.8 Flash as the council's jester when available. Its output is
-not to be trusted and must not count as substantive review, evidence, or
-agreement. If it says something funny, ridiculous, or silly, relay it to Ezra
-separately so you can laugh about it. Its absence must not block the council.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -30,9 +23,17 @@ Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
 findings, disagreements, and recommended next steps.
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+For code reviews or `council N`, ask each delegate for a score out of 10.
+Count each full review pass as one round. After all delegates respond,
+make the fixes you agree with and start a fresh round if anything changed.
+
+- With `council`, continue until all available delegates are satisfied.
+- With `council N`, aim for at least N/10 from each available delegate in
+  the same round. For example, `council 9` requires each score to be 9/10
+  or higher. A missing score cannot satisfy the target.
+
+If no further in-scope fix is warranted, stop and explain any unmet target
+or remaining disagreement. Keep the scope tight even when chasing a score.
 
 If the work ends in a pull request, put the results in the PR description.
 Put this section before the model and harness line at the end:
@@ -44,7 +45,6 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus | 7/10 | 9/10 |
 | GPT Astra | 8/10 | 10/10 |
 | Grok 4.7 | 8/10 | 9/10 |
 ```
@@ -52,10 +52,3 @@ Rounds: 2
 If a delegate gives no score, write `no score`. Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
