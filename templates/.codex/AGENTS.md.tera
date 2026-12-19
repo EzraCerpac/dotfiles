@@ -6,8 +6,6 @@ Fight scope creep. Prefer the simplest design that solves the problem. Look for 
 
 Run the smallest check that verifies the result I’ll rely on. For exploratory work, flag what’s still uncertain.
 
-When I ask to sync linked machines, delegate the sync and verification on each remote machine to a T3 agent there without asking me again.
-
 For JJ recovery, consult the jj-waltz lifecycle reference. Stop if recovery could affect another task or protected history. For JJ configuration and stack tests, see `~/.config/mise/docs/jj-commands.md`.
 {%- if vars.profile == "nas" %}
 
