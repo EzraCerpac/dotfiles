@@ -24,6 +24,11 @@ case "$direction" in
         ;;
 esac
 
+spaceman=/Applications/Spaceman.app/Contents/MacOS/spaceman
+if [[ -x "$spaceman" ]] && pgrep -u "$UID" -x spaceman-agent >/dev/null; then
+    exec "$spaceman" ctl focus "$direction"
+fi
+
 AEROSPACE_BIN=${AEROSPACE_BIN:-/opt/homebrew/bin/aerospace}
 if [[ ! -x "$AEROSPACE_BIN" ]]; then
     echo "wm-focus: AeroSpace CLI not executable: $AEROSPACE_BIN" >&2
