@@ -17,8 +17,9 @@ Rift remains disabled. Hammerspoon stays running. Its display helper already req
 Rex navigation and Neovim use wm-focus, which selects Spaceman while spaceman-agent runs, even when paused.
 
 Spaceman opened after AeroSpace exited. Access was granted during onboarding.
-Leave login startup off for the trial. Choose **Start tiling** to preserve workspace assignments
-or **Arrange & start** to redistribute existing windows. Check the mode with
+Onboarding advanced to Try it with automatic tiling, no current error and Spaceman login enabled.
+The deployed config still matched. All 66 Python tests passed. Individual shortcuts were not exercised.
+Check the mode with
 `/Applications/Spaceman.app/Contents/MacOS/spaceman ctl status`.
 Meh+9 (btop), Meh+O (Mission Control), Hyper+A/F/Y/W/E/M/Enter (Activity Monitor, Finder,
 System Settings, WhatsApp, Mail, Music, Rex), Meh+comma and AeroSpace service mode are paused.
@@ -26,7 +27,7 @@ Hyper+Space stays free. Brackets step through Spaceman workspaces. Balance acts 
 
 ## Switch back
 
-Turn off Spaceman login startup if enabled. Run in zsh while the agent is running.
+Turn off Spaceman in System Settings → General → Login Items & Extensions → Open at Login. Run in zsh while the agent is running.
 If already quit, skip the quit command. Stop if the process check still prints a PID.
 
 ```sh
@@ -54,7 +55,7 @@ For the exact original Aegis file, quit Aegis after enabling login, then copy
 ## Optional removal
 
 After switching back, save any later edits. From a clean mise checkout run
-`git revert --no-edit "$(git log -1 --diff-filter=A --format=%H -- docs/spaceman-trial-2026-12-20.md)"`.
+`git revert --no-edit "$(git log -1 --format=%H --grep='^Record active Spaceman login and trial verification$')" 0336b87`.
 This also reverts wm-focus and removes this note. Keep these commands handy.
 Revoke Spaceman access in System Settings if desired. Archive the trial files without deleting them
 after confirming the CLI link still points into the anomaly-spaceman Caskroom directory.
