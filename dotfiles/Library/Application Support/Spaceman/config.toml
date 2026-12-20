@@ -2,11 +2,12 @@ version = 1
 
 [settings]
 layout = "dwindle"
-mouse_follows_focus = "off"
+mouse_follows_focus = "window"
 per_display_workspaces = false
-trackpad_swipe = false
-hud = true
 workspace_order = [1, 2, 3, 4, 5, 6, 7, 8, 9, "B", "T", "E", "M", 10]
+trackpad_swipe_fingers = 4
+trackpad_swipe_threshold = 6
+update_channel = "dev"
 
 [settings.gaps]
 inner = 10
@@ -15,6 +16,8 @@ top = 10
 
 [labs]
 focus_follows_mouse = true
+command_tab = true
+swipe_scrub = true
 
 [[rules]]
 bundle_id = "com.kagi.kagimacOS"
@@ -73,6 +76,21 @@ action = "route"
 workspace = "M"
 windows = "all"
 
+[[rules]]
+bundle_id = "com.officecommun.search"
+action = "route"
+workspace = "B"
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.anysphere.sand"
+action = "route"
+workspace = 3
+
 [shortcuts]
 defaults = false
 
@@ -120,3 +138,23 @@ defaults = false
 "cmd+ctrl+alt+shift+-" = "resize shrink"
 "cmd+ctrl+alt+shift+=" = "resize grow"
 "cmd+ctrl+alt+shift+0" = "balance"
+
+[[workspaces]]
+workspace = 1
+launch = "com.t3tools.t3code"
+
+[[workspaces]]
+workspace = "T"
+launch = "com.superlogical.rex"
+
+[[workspaces]]
+workspace = "M"
+launch = "com.apple.Music"
+
+[[workspaces]]
+workspace = "E"
+launch = "com.apple.mail"
+
+[[workspaces]]
+workspace = "B"
+launch = "com.officecommun.search"

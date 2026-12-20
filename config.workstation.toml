@@ -282,7 +282,7 @@ post-dotfiles = 'export SETUP_PROFILE=workstation; bash "${MISE_CONFIG_DIR:-$HOM
 
 # Managed files: individual links preserve application-owned neighbors.
 [dotfiles]
-"~/Library/Application Support/Spaceman/config.toml" = { source = "dotfiles/Library/Application Support/Spaceman/config.toml", mode = "copy", variants = [{ os = "macos", profile = "host-mac-primary" }] }
+"~/Library/Application Support/Spaceman/config.toml" = { source = "dotfiles/Library/Application Support/Spaceman/config.toml", mode = "symlink", variants = [{ os = "macos", profile = "host-mac-primary" }] }
 # Keep macOS workstations awake while leaving display sleep enabled.
 "~/Library/LaunchAgents/com.ezra.mac-idle-awake.plist" = { source = "dotfiles/Library/LaunchAgents/com.ezra.mac-idle-awake.plist", mode = "copy", permissions = "0644", variants = [{ os = "macos", profile = "workstation" }] }
 "~/.local/bin/awake" = { source = "dotfiles/.local/bin/awake", mode = "copy", permissions = "0755", variants = [{ os = "macos", profile = "workstation" }] }

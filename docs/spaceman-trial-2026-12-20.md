@@ -25,6 +25,30 @@ Meh+9 (btop), Meh+O (Mission Control), Hyper+A/F/Y/W/E/M/Enter (Activity Monitor
 System Settings, WhatsApp, Mail, Music, Rex), Meh+comma and AeroSpace service mode are paused.
 Hyper+Space stays free. Brackets step through Spaceman workspaces. Balance acts on the immediate split.
 
+## Linked settings, 21 December
+
+Captured the live config verbatim, including pointer and swipe settings, the dev channel,
+Command-Tab, routing and workspace launches. Changed only Spaceman's host-mac-primary
+deployment from copy to symlink. After comparing both files, I applied just that target
+with `--force`. The link passed `config-check` and matched the live backup.
+A test on a separate link confirmed Spaceman CLI saves update the source.
+Future edits appear in Git immediately and need a sync to reach the remote.
+Runtime state and login registration stay local.
+
+Backups are under `/tmp/it-manager-backups/spaceman-trial-20261220/symlink-20261221/`.
+To return to copy mode while retaining current settings, change only Spaceman's
+`mode` to `"copy"` in `config.workstation.toml`, then run from the mise checkout:
+
+```sh
+target="$HOME/Library/Application Support/Spaceman/config.toml"
+test -L "$target" && mv "$target" "$target.link-$(date +%s)" &&
+  dots mise bootstrap dotfiles apply "$target"
+```
+
+For the exact pre-link split, after that apply restore `live.toml` from the backup to
+the regular target and `tracked.toml` to `dotfiles/Library/Application Support/Spaceman/config.toml`.
+Save newer edits first. Leave unrelated workstation declarations alone.
+
 ## Switch back
 
 Turn off Spaceman in System Settings → General → Login Items & Extensions → Open at Login. Run in zsh while the agent is running.
@@ -55,7 +79,15 @@ For the exact original Aegis file, quit Aegis after enabling login, then copy
 ## Optional removal
 
 After switching back, save any later edits. From a clean mise checkout run
-`git revert --no-edit "$(git log -1 --format=%H --grep='^Record active Spaceman login and trial verification$')" 0336b87`.
+
+```sh
+target="$HOME/Library/Application Support/Spaceman/config.toml"
+if test -L "$target"; then
+  cp -pL "$target" "$target.saved-$(date +%s)"
+fi
+git revert --no-edit "$(git log -1 --format=%H --grep='^Link Spaceman settings and capture the live MacBook configuration$')" 6685ebe 0336b87
+```
+
 This also reverts wm-focus and removes this note. Keep these commands handy.
 Revoke Spaceman access in System Settings if desired. Archive the trial files without deleting them
 after confirming the CLI link still points into the anomaly-spaceman Caskroom directory.
