@@ -1,0 +1,160 @@
+version = 1
+
+[settings]
+layout = "dwindle"
+mouse_follows_focus = "window"
+per_display_workspaces = false
+workspace_order = [1, 2, 3, 4, 5, 6, 7, 8, 9, "B", "T", "E", "M", 10]
+trackpad_swipe_fingers = 4
+trackpad_swipe_threshold = 6
+update_channel = "dev"
+
+[settings.gaps]
+inner = 10
+outer = 10
+top = 10
+
+[labs]
+focus_follows_mouse = true
+command_tab = true
+swipe_scrub = true
+
+[[rules]]
+bundle_id = "com.kagi.kagimacOS"
+title_contains = "Orion Preview"
+action = "float"
+
+[[rules]]
+bundle_id = "com.raycast.macos"
+action = "float"
+
+[[rules]]
+bundle_id = "com.chabomakers.Antinote"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.weather"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.AddressBook"
+action = "float"
+
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "com.kagi.kagimacOS"
+action = "route"
+workspace = "B"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = "T"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "route"
+workspace = "E"
+windows = "all"
+
+[[rules]]
+bundle_id = "net.whatsapp.WhatsApp"
+action = "route"
+workspace = "E"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Music"
+action = "route"
+workspace = "M"
+windows = "all"
+
+[[rules]]
+bundle_id = "com.officecommun.search"
+action = "route"
+workspace = "B"
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.anysphere.sand"
+action = "route"
+workspace = 3
+
+[shortcuts]
+defaults = false
+
+[shortcuts.bindings]
+"cmd+ctrl+alt+1" = "switch 1"
+"cmd+ctrl+alt+2" = "switch 2"
+"cmd+ctrl+alt+3" = "switch 3"
+"cmd+ctrl+alt+4" = "switch 4"
+"cmd+ctrl+alt+5" = "switch 5"
+"cmd+ctrl+alt+6" = "switch 6"
+"cmd+ctrl+alt+7" = "switch 7"
+"cmd+ctrl+alt+8" = "switch 8"
+"cmd+ctrl+alt+b" = "switch B"
+"cmd+ctrl+alt+t" = "switch T"
+"cmd+ctrl+alt+e" = "switch E"
+"cmd+ctrl+alt+m" = "switch M"
+"cmd+ctrl+alt+shift+1" = "move 1 --follow"
+"cmd+ctrl+alt+shift+2" = "move 2 --follow"
+"cmd+ctrl+alt+shift+3" = "move 3 --follow"
+"cmd+ctrl+alt+shift+4" = "move 4 --follow"
+"cmd+ctrl+alt+shift+5" = "move 5 --follow"
+"cmd+ctrl+alt+shift+6" = "move 6 --follow"
+"cmd+ctrl+alt+shift+7" = "move 7 --follow"
+"cmd+ctrl+alt+shift+8" = "move 8 --follow"
+"cmd+ctrl+alt+shift+9" = "move 9 --follow"
+"cmd+ctrl+alt+shift+b" = "move B --follow"
+"cmd+ctrl+alt+shift+t" = "move T --follow"
+"cmd+ctrl+alt+shift+h" = "move-direction left"
+"cmd+ctrl+alt+shift+left" = "move-direction left"
+"cmd+ctrl+alt+shift+j" = "move-direction down"
+"cmd+ctrl+alt+shift+down" = "move-direction down"
+"cmd+ctrl+alt+shift+k" = "move-direction up"
+"cmd+ctrl+alt+shift+up" = "move-direction up"
+"cmd+ctrl+alt+shift+l" = "move-direction right"
+"cmd+ctrl+alt+shift+right" = "move-direction right"
+"cmd+ctrl+alt+tab" = "back-and-forth"
+"cmd+ctrl+alt+[" = "switch prev"
+"cmd+ctrl+alt+]" = "switch next"
+"cmd+ctrl+alt+f" = "fullscreen"
+"cmd+ctrl+alt+space" = "float"
+"cmd+ctrl+alt+/" = "layout"
+"cmd+ctrl+alt+shift+tab" = "move-workspace next"
+"cmd+ctrl+alt+-" = "resize shrink"
+"cmd+ctrl+alt+=" = "resize grow"
+"cmd+ctrl+alt+shift+-" = "resize shrink"
+"cmd+ctrl+alt+shift+=" = "resize grow"
+"cmd+ctrl+alt+shift+0" = "balance"
+
+[[workspaces]]
+workspace = 1
+launch = "com.t3tools.t3code"
+
+[[workspaces]]
+workspace = "T"
+launch = "com.superlogical.rex"
+
+[[workspaces]]
+workspace = "M"
+launch = "com.apple.Music"
+
+[[workspaces]]
+workspace = "E"
+launch = "com.apple.mail"
+
+[[workspaces]]
+workspace = "B"
+launch = "com.officecommun.search"
