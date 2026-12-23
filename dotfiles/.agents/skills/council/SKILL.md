@@ -10,15 +10,16 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Use the latest available GPT Astra and Grok 4.7 at high reasoning effort,
-and Gemini Helium at xhigh reasoning effort.
+Use whichever of these are available: the latest available GPT Astra at high
+reasoning effort, and Gemini Helium at xhigh reasoning effort.
 If the user's instructions name council members, use those.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If a member is unavailable, report it without
-substituting and continue with the available members. If none are available,
-continue the work using your own judgment. Unavailability must not block work.
+`delegate_task` to start one delegate per available model in parallel.
+Elsewhere, use the harness's subagent tools. If a member is unavailable,
+note it without substituting and continue with the available members. If none
+are available, continue the work using your own judgment. Unavailability must
+not block work.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -47,7 +48,6 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | GPT Astra | 8/10 | 10/10 |
-| Grok 4.7 | 8/10 | 9/10 |
 | Gemini Helium (xhigh) | 8/10 | 9/10 |
 ```
 
