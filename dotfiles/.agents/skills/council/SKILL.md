@@ -10,7 +10,8 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Use the latest available GPT Astra and Grok 4.7, both at high reasoning effort.
+Use the latest available GPT Astra and Grok 4.7 at high reasoning effort,
+and Gemini Helium at xhigh reasoning effort.
 If the user's instructions name council members, use those.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
@@ -47,6 +48,7 @@ Rounds: 2
 | --- | --- | --- |
 | GPT Astra | 8/10 | 10/10 |
 | Grok 4.7 | 8/10 | 9/10 |
+| Gemini Helium (xhigh) | 8/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
