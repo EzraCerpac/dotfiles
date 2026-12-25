@@ -109,6 +109,8 @@ claude-code = "latest"
 "dnf:diffutils" = { os = ["linux/x64", "linux/arm64"] }
 "pacman:diffutils" = { os = ["linux/x64", "linux/arm64"] }
 "brew:bash" = { os = "macos/arm64" }
+# GNU timeout, which agents reach for and macOS lacks.
+"brew:coreutils" = { os = "macos/arm64" }
 "apt:pkg-config" = { os = ["linux/x64", "linux/arm64"] }
 "apt:libssl-dev" = { os = ["linux/x64", "linux/arm64"] }
 "dnf:pkgconf-pkg-config" = { os = ["linux/x64", "linux/arm64"] }
@@ -370,6 +372,7 @@ post-dotfiles = 'export SETUP_PROFILE=workstation; bash "${MISE_CONFIG_DIR:-$HOM
 "~/.wezterm.lua" = { source = "dotfiles/.wezterm.lua", mode = "symlink", variants = [{ os = "macos" }] }
 "~/.zprofile" = { source = "dotfiles/.zprofile", mode = "symlink" }
 "~/.zshenv" = { source = "dotfiles/.zshenv", mode = "symlink" }
+"~/.config/zsh/agent-shell.zsh" = { source = "dotfiles/.config/zsh/agent-shell.zsh", mode = "symlink" }
 "~/.zshrc" = { source = "dotfiles/.zshrc", mode = "symlink" }
 "~/.ssh/config" = { source = "templates/.ssh/config.tera", mode = "template" }
 "~/.config/fish/conf.d/10-macos.fish" = { source = "dotfiles/.config/fish/conf.d/10-macos.fish", mode = "symlink", variants = [{ os = "macos" }] }
