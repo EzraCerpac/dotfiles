@@ -12,6 +12,10 @@ Challenge my premise when the evidence warrants it. Explain disagreements plainl
 
 Spend reasoning effort where it can change the outcome. Keep straightforward work straightforward.
 
+# Replies
+
+- When I answer a numbered list of proposals, every item I don't mention is approved: apply it as proposed and list it with the rest. Only what I reject, change or question stays open.
+
 # Checkouts and version control
 
 - Use the checkout's actual workflow: Git or JJ, whichever it already uses. Run every command explicitly in the selected checkout; changing the shell directory does not retarget the app's Git panel, so report the checkout you actually worked in and take task status from its own Git/JJ output.
@@ -21,7 +25,7 @@ Spend reasoning effort where it can change the outcome. Keep straightforward wor
 
 # History and publishing
 
-- Short, one-line commits. Squash incremental private work and rebase private task commits when that clarifies the stack; prefer merges for shared history.
+- Short, one-line commits, without a body or trailers. Squash incremental private work and rebase private task commits when that clarifies the stack; prefer merges for shared history.
 - Move only the task's own branch or bookmark; never move main as task cleanup. In JJ: describe a change before creating children, move the task bookmark to the finished, described change, then leave the working copy on an empty child.
 - Preserve unrelated refs and worktrees you don't own; clean up only resources the task created.
 - Pushing to GitHub remotes is fine within the task. Never push to GitLab remotes (e.g. the thesis `origin` on gitlab.ewi.tudelft.nl) unless Ezra explicitly asks for that push.
@@ -29,6 +33,8 @@ Spend reasoning effort where it can change the outcome. Keep straightforward wor
 - Any prose posted on GitHub on Ezra's behalf (issue and PR comments, PR descriptions, review summaries, discussion posts) starts with exactly this disclosure, filled with the actual model name (e.g. Opus 5.5, Sonnet 5.5, Haiku 5.5):
   > [!NOTE]
   > **<model name>** is writing on behalf of Ezra.
+
+  This is the only attribution: no "Created with" or "Generated with" line in addition.
 
 # Delegation and models
 
