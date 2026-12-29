@@ -196,6 +196,7 @@ claude-code = "latest"
 "brew-cask:orbstack" = { os = "macos/arm64" }
 "brew-cask:raycast" = { os = "macos/arm64" }
 "brew-cask:wezterm" = { os = "macos/arm64" }
+"brew-cask:qcad" = { os = "macos" }
 
 [bootstrap.packages."brew-cask:driceroland/tap/search"]
 os = "macos/arm64"
