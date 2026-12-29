@@ -43,10 +43,10 @@ mise -C ~/.config/mise bootstrap dotfiles diff ~/.claude/settings.json
 mise -C ~/.config/mise bootstrap dotfiles apply ~/.claude/settings.json
 ```
 
-Merging never deletes a key. To drop an owned key, remove it from the template and delete it once on each macOS host, for example `tmp=$(mktemp) && jq 'del(.KEY)' ~/.claude/settings.json > "$tmp" && cat "$tmp" > ~/.claude/settings.json; rm -f "$tmp"`. Merge edits take no `variants`, so off macOS the template renders only `$schema`: a host without the file gets one holding just that key.
+Merging never deletes a key. To drop an owned key, remove it from the template and delete it once on each macOS host, for example `tmp=$(mktemp) && jq 'del(.KEY)' ~/.claude/settings.json > "$tmp" && cat "$tmp" > ~/.claude/settings.json; rm -f "$tmp"`. Merge edits take no `variants`, so off macOS the template renders `$schema` and the same 365,000-day transcript retention setting.
 
 ## Shared skills
 
-Installers such as `rex skill setup` and `npx skills` write to `~/.agents/skills`, which Codex reads but Claude Code does not. Every dotfiles apply runs `setup-scripts/local/link-agent-skills.sh`, which links each shared skill directory into `~/.claude/skills/<name>`. A skill Claude already has under that name is kept, and links to removed shared skills are pruned. Run the script directly to link a newly installed skill without a full apply.
+`rex skill setup` and mise install shared skills in `~/.agents/skills`, which Codex reads but Claude Code does not. Every dotfiles apply runs `setup-scripts/local/link-agent-skills.sh`, which links each shared skill directory into `~/.claude/skills/<name>`. A skill Claude already has under that name is kept, and links to removed shared skills are pruned. Run the script directly to link a newly installed skill without a full apply.
 
 The `dots` skill ships with the [dots release](dots-release.md), which links it into `~/.agents/skills/dots` and `~/.claude/skills/dots` itself on every run; the script finds both links pointing at the same skill and leaves them alone.

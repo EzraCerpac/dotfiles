@@ -2,9 +2,10 @@
     them into ~/.claude/settings.json (merge = true): an owned key is reset
     on apply, an array here replaces Claude's whole, and every key not
     listed here stays Claude's. A key deleted here is not deleted from the
-    file. Off macOS this renders only $schema, since edits take no variants. -#}
+    file. Claude requires a positive cleanup age. Keep transcripts for ~1,000 years. -#}
 {%- if os() == "macos" %}
 {
+  "cleanupPeriodDays": 365000,
   "permissions": {
     "defaultMode": "auto"
   },
@@ -82,5 +83,5 @@
   }
 }
 {%- else %}
-{ "$schema": "https://json.schemastore.org/claude-code-settings.json" }
+{ "$schema": "https://json.schemastore.org/claude-code-settings.json", "cleanupPeriodDays": 365000 }
 {%- endif %}

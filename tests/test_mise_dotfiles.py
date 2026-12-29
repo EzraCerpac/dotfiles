@@ -162,6 +162,7 @@ class DotfileFixtures(unittest.TestCase):
                                     cwd=fixture, text=True, capture_output=True, timeout=60)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             merged = json.loads(settings.read_text())
+            self.assertEqual(merged['cleanupPeriodDays'], 365000)
             self.assertEqual(merged['model'], 'opus')
             self.assertEqual(merged['permissions']['allow'], ['Bash(ls:*)'])
             self.assertTrue(merged['enabledPlugins']['other@market'])

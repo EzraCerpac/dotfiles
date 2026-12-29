@@ -4,6 +4,9 @@
 
 require("config.keymaps.jabref")
 
+-- Native Neovim multicursor keymaps (<C-n>, and <C-j>/<C-k>/<Esc> while cursors exist)
+require("config.modules.multicursor").setup()
+
 vim.keymap.set({ "n", "x" }, "<leader>-", function()
   require("custom.superfile").open()
 end, { desc = "Open Superfile at the current file" })
