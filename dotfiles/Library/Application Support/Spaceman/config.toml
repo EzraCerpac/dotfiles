@@ -12,7 +12,7 @@ update_channel = "dev"
 [settings.gaps]
 inner = 10
 outer = 10
-top = 10
+top = 45
 
 [labs]
 focus_follows_mouse = true
@@ -142,6 +142,7 @@ defaults = false
 [[workspaces]]
 workspace = 1
 launch = "com.t3tools.t3code"
+monitor = "secondary"
 
 [[workspaces]]
 workspace = "T"
