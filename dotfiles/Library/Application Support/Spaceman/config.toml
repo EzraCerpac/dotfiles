@@ -14,6 +14,9 @@ inner = 10
 outer = 10
 top = 45
 
+[settings.displays."Built-in Retina Display".gaps]
+top = 10
+
 [labs]
 focus_follows_mouse = true
 command_tab = true
@@ -142,7 +145,6 @@ defaults = false
 [[workspaces]]
 workspace = 1
 launch = "com.t3tools.t3code"
-monitor = "secondary"
 
 [[workspaces]]
 workspace = "T"
