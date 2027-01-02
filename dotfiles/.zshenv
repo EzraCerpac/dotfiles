@@ -22,3 +22,5 @@ fi
 
 # Standalone tools (including mise itself) come before Homebrew.
 path=("$HOME/.local/bin" $path)
+
+[[ ! -f "$HOME/.config/zsh/agent-shell.zsh" ]] || source "$HOME/.config/zsh/agent-shell.zsh"

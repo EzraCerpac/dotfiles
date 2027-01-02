@@ -47,3 +47,8 @@ program = "nvim"
 "just_notes()" = "subject(substring:\"NOTE:\") | subject(substring:\"TODO:\")"
 "my_notes()" = "connected(mine() & just_notes())"
 "notes()" = "present(@) | just_notes() | just_notes()-"
+# Names agents keep typing (older JJ or invented) -> the current functions
+"file(x)" = "files(x)"
+"conflict()" = "conflicts()"
+"bookmark(x)" = "bookmarks(x)"
+"common_ancestors(x, y)" = "heads(::x & ::y)"

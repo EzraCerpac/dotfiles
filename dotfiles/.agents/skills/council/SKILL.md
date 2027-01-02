@@ -38,7 +38,7 @@ If no further in-scope fix is warranted, stop and explain any unmet target
 or remaining disagreement. Keep the scope tight even when chasing a score.
 
 If the work ends in a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+Put this section at the end:
 
 ```markdown
 ## Council review

@@ -106,8 +106,8 @@ or budget ends. Show both sides in 2-3 lines each. The user decides.
 Budget end is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+to push, ship, or update the PR. If you push to a PR, add at the end of
+the description:
 
 `Reviewed with review-loop: <N> rounds with <model>. Astra verdict: approved`.
 

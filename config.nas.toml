@@ -31,6 +31,7 @@ post-dotfiles = 'export SETUP_PROFILE=nas; bash "${MISE_CONFIG_DIR:-$HOME/.confi
 # own copy on its own history branch: list its host-<machine-id> profile in
 # variants (the stream name in history, so never change an existing one).
 [dotfiles]
+"~/.zshenv" = { source = "dotfiles/.config/zsh/agent-shell.zsh", mode = "symlink", variants = [{ os = "macos" }] }
 "~/.codex/config.toml" = { mode = "track", encrypt = true, variants = [{ profile = "host-cerpacnas" }] }
 "~/.config/fish/fish_variables" = { mode = "track", encrypt = true, variants = [{ profile = "host-cerpacnas" }] }
 "~/.config/atuin/config.toml" = { mode = "track", encrypt = true, variants = [{ profile = "host-cerpacnas" }] }
